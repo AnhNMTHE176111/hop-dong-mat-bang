@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#9a3412">
+<title>Tóm tắt hợp đồng cho thuê mặt bằng</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<style>
+  :root{
+    --bg:#faf6f1; --card:#ffffff; --ink:#1f1a17; --muted:#6b625b; --line:#e8dfd5;
+    --brand:#9a3412; --brand-soft:#fdeee4;
+    --ok:#166534; --ok-soft:#e8f6ec; --no:#b91c1c; --no-soft:#fdecec; --ask:#a16207; --ask-soft:#fdf5de;
+    --blue:#1e40af; --blue-soft:#e9effd;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  header{background:linear-gradient(160deg,#9a3412,#c2410c);color:#fff;padding:28px 20px 30px;
+    border-radius:0 0 24px 24px;margin-bottom:20px}
+  header .wrap{padding:0}
+  header small{display:block;opacity:.85;font-size:15px;letter-spacing:.02em}
+  header h1{margin:6px 0 8px;font-size:27px;line-height:1.25}
+  header p{margin:0;font-size:16px;opacity:.95}
+  nav{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.96);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);margin:0 -16px 18px;padding:10px 16px;
+    display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:none;text-decoration:none;color:var(--brand);background:var(--brand-soft);
+    padding:8px 14px;border-radius:999px;font-size:15px;font-weight:600}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;
+    margin-bottom:18px;scroll-margin-top:70px}
+  h2{margin:0 0 14px;font-size:22px;line-height:1.3;display:flex;align-items:center;gap:10px}
+  h2 .ic{font-size:26px}
+  h3{margin:16px 0 8px;font-size:18px}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:16px}
+  .ref{color:var(--muted);font-size:14px;font-weight:400}
+  b, strong{font-weight:700}
+
+  /* Số chính */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{border-radius:14px;padding:14px;background:var(--brand-soft)}
+  .stat .lbl{font-size:15px;color:var(--muted);line-height:1.35}
+  .stat .val{font-size:24px;font-weight:800;color:var(--brand);line-height:1.2;margin:4px 0 2px}
+  .stat .sub{font-size:15px;line-height:1.35}
+  .stat.blue{background:var(--blue-soft)} .stat.blue .val{color:var(--blue)}
+  .stat.ok{background:var(--ok-soft)} .stat.ok .val{color:var(--ok)}
+  .stat.ask{background:var(--ask-soft)} .stat.ask .val{color:var(--ask)}
+  @media (max-width:380px){.stats{grid-template-columns:1fr}}
+
+  /* Dòng thời gian */
+  .tl{list-style:none;margin:0;padding:0;position:relative}
+  .tl:before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+  .tl li{position:relative;padding:0 0 18px 46px}
+  .tl li:last-child{padding-bottom:0}
+  .tl .dot{position:absolute;left:0;top:0;width:33px;height:33px;border-radius:50%;background:var(--brand);
+    color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 4px var(--card)}
+  .tl .when{font-weight:700;color:var(--brand)}
+  .tl .what{margin-top:2px}
+
+  /* Danh sách màu */
+  .box{border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .box h3{margin:0 0 8px;display:flex;align-items:center;gap:8px}
+  .box ul{margin:0;padding-left:22px}
+  .box li{margin-bottom:6px}
+  .box.no{background:var(--no-soft)} .box.no h3{color:var(--no)}
+  .box.ok{background:var(--ok-soft)} .box.ok h3{color:var(--ok)}
+  .box.ask{background:var(--ask-soft)} .box.ask h3{color:var(--ask)}
+  .box.blue{background:var(--blue-soft)} .box.blue h3{color:var(--blue)}
+
+  /* Tình huống */
+  details{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
+  summary{list-style:none;cursor:pointer;padding:14px 44px 14px 16px;font-weight:700;position:relative;line-height:1.4}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"＋";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--brand);font-size:22px}
+  details[open] summary:after{content:"－"}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details .body{padding:12px 16px 14px}
+  details .body ul{margin:0;padding-left:22px}
+  details .body li{margin-bottom:6px}
+  .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:2px}
+  .tag.good{background:var(--ok-soft);color:var(--ok)}
+  .tag.bad{background:var(--no-soft);color:var(--no)}
+
+  .money{white-space:nowrap;font-weight:700}
+  .check{list-style:none;padding:0;margin:0}
+  .check li{padding:10px 0 10px 38px;position:relative;border-bottom:1px dashed var(--line)}
+  .check li:last-child{border-bottom:0}
+  .check li:before{content:"✔";position:absolute;left:4px;top:9px;width:24px;height:24px;border-radius:7px;
+    background:var(--ok-soft);color:var(--ok);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .dl{display:block;text-align:center;text-decoration:none;background:var(--brand);color:#fff;font-weight:700;
+    padding:14px;border-radius:14px;margin-top:6px}
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <small>🏠 BẢN TÓM TẮT CHO GIA ĐÌNH</small>
+    <h1>Hợp đồng cho thuê mặt bằng cửa hàng</h1>
+    <p>Thuê 4 năm · trả tiền 2 năm một lần · khách tự trả điện nước</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#so-tien">💰 Tiền</a>
+    <a href="#lich">📅 Lịch</a>
+    <a href="#sua-nha">🔨 Sửa nhà</a>
+    <a href="#chi-phi">💡 Điện nước</a>
+    <a href="#tinh-huong">⚠️ Nếu có chuyện</a>
+    <a href="#trach-nhiem">🤝 Ai lo gì</a>
+    <a href="#luu-y">✅ Khi ký</a>
+  </nav>
+
+  <!-- 1. Số tiền -->
+  <section id="so-tien">
+    <h2><span class="ic">💰</span>Các con số chính</h2>
+    <div class="stats">
+      <div class="stat">
+        <div class="lbl">Tiền thuê năm 1 và 2</div>
+        <div class="val">4.500.000đ</div>
+        <div class="sub">mỗi tháng, giữ nguyên 2 năm</div>
+      </div>
+      <div class="stat blue">
+        <div class="lbl">Khách trả ngay khi ký</div>
+        <div class="val">108 triệu</div>
+        <div class="sub">tiền thuê trọn 24 tháng</div>
+      </div>
+      <div class="stat ok">
+        <div class="lbl">Tiền cọc</div>
+        <div class="val">9.000.000đ</div>
+        <div class="sub">= 2 tháng tiền thuê, trả lại khi hết hạn</div>
+      </div>
+      <div class="stat ask">
+        <div class="lbl">Tiền thuê năm 3 và 4</div>
+        <div class="val">Bàn lại</div>
+        <div class="sub">tăng <b>không quá 10%</b>, tức tối đa 4.950.000đ/tháng</div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px">Năm 3 và 4 khách trả một lần cho 24 tháng: nếu tăng đủ 10% là <span class="money">118.800.000đ</span>. Tiền cọc không được trừ vào tiền thuê.</p>
+  </section>
+
+  <!-- 2. Lịch -->
+  <section id="lich">
+    <h2><span class="ic">📅</span>Lịch 4 năm</h2>
+    <ol class="tl">
+      <li><span class="dot">1</span>
+        <div class="when">Ngày ký hợp đồng</div>
+        <div class="what">Khách nộp <b>9 triệu tiền cọc</b> và <b>108 triệu</b> tiền thuê 2 năm đầu.</div></li>
+      <li><span class="dot">2</span>
+        <div class="when">Ngày giao mặt bằng</div>
+        <div class="what">Hai bên lập <b>biên bản bàn giao</b>: ghi số đồng hồ điện, nước; ghi tình trạng tường, trần, sàn, cửa; <b>chụp ảnh, quay video</b>. Đây là bằng chứng khi khách trả lại nhà.</div></li>
+      <li><span class="dot">3</span>
+        <div class="when">Trước tháng thứ 25 khoảng 1–2 tháng</div>
+        <div class="what">Hai bên <b>ngồi bàn giá năm 3–4</b>. Có thể giữ nguyên hoặc tăng, nhưng không quá 10%. Chốt xong thì ký thêm một tờ phụ lục.</div></li>
+      <li><span class="dot">4</span>
+        <div class="when">Còn 30 ngày mà chưa chốt được</div>
+        <div class="what">Áp dụng giá <b>nhà mình đưa ra bằng giấy</b> (vẫn không quá 10%). Khách không chịu thì được nghỉ khi hết năm 2, không bị phạt, được trả lại cọc — nhưng phải báo trước ít nhất 15 ngày.</div></li>
+      <li><span class="dot">5</span>
+        <div class="when">Chậm nhất 15 ngày trước tháng 25</div>
+        <div class="what">Khách trả <b>một lần tiền thuê 2 năm cuối</b>.</div></li>
+      <li><span class="dot">6</span>
+        <div class="when">Hết tháng thứ 48</div>
+        <div class="what">Khách dọn đi, tháo vách ngăn, trả nhà như lúc nhận. Nhà mình <b>trả lại cọc trong 7 ngày làm việc</b> (trừ tiền hư hỏng, điện nước còn nợ nếu có).</div></li>
+    </ol>
+  </section>
+
+  <!-- 3. Sửa nhà -->
+  <section id="sua-nha">
+    <h2><span class="ic">🔨</span>Quy định sửa nhà <span class="ref">(Điều 8)</span></h2>
+    <div class="box no">
+      <h3>⛔ Khách KHÔNG được làm</h3>
+      <ul>
+        <li>Khoan, đục, cắt, đập tường (nhất là tường bê tông), cột, dầm, sàn, trần, mái, cầu thang.</li>
+        <li>Xây thêm, cơi nới, làm gác lửng, nâng hay hạ nền, xây tường gạch mới.</li>
+        <li>Dời tường, dời cửa, đục đường điện, đường nước âm tường.</li>
+        <li>Thay đổi mặt tiền, cửa chính, cửa cuốn.</li>
+      </ul>
+    </div>
+    <div class="box ok">
+      <h3>✅ Khách ĐƯỢC tự làm</h3>
+      <ul>
+        <li>Dựng vách ngăn nhẹ để chia phòng (thạch cao, nhôm kính, gỗ…) — miễn là <b>không khoan vào tường, cột, sàn</b>.</li>
+        <li>Kê quầy, kệ, tủ, bàn ghế; dán trang trí loại bóc ra được.</li>
+      </ul>
+    </div>
+    <div class="box ask">
+      <h3>✋ Phải hỏi nhà mình trước (bằng giấy)</h3>
+      <ul>
+        <li>Treo biển hiệu, lắp máy lạnh, camera, đèn cần bắt vít — chỉ khoan đúng chỗ nhà mình cho phép.</li>
+        <li>Vách ngăn cần bắt vào trần, sàn hoặc tường.</li>
+        <li>Kéo thêm dây điện, ống nước (phải đi nổi, không đục tường).</li>
+      </ul>
+    </div>
+    <p><b>Nếu khách làm sai:</b> phải sửa lại như cũ trong 15 ngày bằng tiền của khách, bị phạt <b>1 tháng tiền thuê</b> mỗi lần, và đền thiệt hại. Nếu phạm vào tường chịu lực, cột, dầm, sàn → nhà mình <b>được lấy lại mặt bằng, khách mất cọc</b>.</p>
+  </section>
+
+  <!-- 4. Chi phí -->
+  <section id="chi-phi">
+    <h2><span class="ic">💡</span>Điện, nước và chi phí khác</h2>
+    <div class="box blue">
+      <h3>Khách tự trả hết</h3>
+      <ul>
+        <li><b>Điện, nước</b> theo đồng hồ riêng, tính từ số ghi trong biên bản bàn giao. Hóa đơn đứng tên nhà mình thì khách trả lại trong 5 ngày.</li>
+        <li>Internet, rác, vệ sinh, an ninh, thuế và giấy phép kinh doanh của khách.</li>
+        <li>Muốn nâng công suất điện, lắp thêm đồng hồ → phải hỏi nhà mình, khách chịu tiền.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Tình huống -->
+  <section id="tinh-huong">
+    <h2><span class="ic">⚠️</span>Nếu có chuyện thì sao?</h2>
+    <p class="muted">Bấm vào từng dòng để xem.</p>
+
+    <details>
+      <summary>Khách trả tiền chậm</summary>
+      <div class="body"><ul>
+        <li>Mỗi ngày chậm khách chịu thêm lãi <b>0,05%</b> số tiền nợ.</li>
+        <li>Chậm quá <b>30 ngày</b> → nhà mình được lấy lại mặt bằng, khách <b>mất cọc</b>.</li>
+      </ul></div>
+    </details>
+
+    <details>
+      <summary>Khách muốn nghỉ sớm</summary>
+      <div class="body"><ul>
+        <li>Phải báo trước ít nhất <b>60 ngày</b> bằng giấy.</li>
+        <li>Khách <span class="tag bad">mất cọc 9 triệu</span></li>
+        <li>Nhà mình trả lại tiền thuê của những tháng còn lại, tính từ sau 60 ngày báo trước (hoặc từ ngày trả nhà, lấy ngày muộn hơn), trong vòng 30 ngày.</li>
+      </ul></div>
+    </details>
+
+    <details>
+      <summary>Nhà mình muốn lấy lại mặt bằng sớm</summary>
+      <div class="body"><ul>
+        <li>Phải báo trước ít nhất <b>90 ngày</b>.</li>
+        <li>Trả lại khách: tiền cọc + tiền thuê những tháng chưa ở + <b>đền thêm 2 tháng tiền thuê</b>.</li>
+        <li>Không áp dụng khi khách vi phạm — lúc đó nhà mình lấy lại mà không phải đền.</li>
+      </ul></div>
+    </details>
+
+    <details>
+      <summary>Những lỗi khiến khách bị lấy lại mặt bằng</summary>
+      <div class="body">
+        <p>Nhà mình được chấm dứt hợp đồng, khách <b>mất cọc</b> và phải dọn đi trong <b>15 ngày</b> khi khách:</p>
+        <ul>
+          <li>Trả tiền thuê chậm quá 30 ngày.</li>
+          <li>Khoan đục, phá kết cấu mà không sửa lại.</li>
+          <li>Kinh doanh sai mục đích hoặc trái pháp luật.</li>
+          <li>Cho người khác thuê lại khi chưa được phép.</li>
+          <li>Vi phạm phòng cháy, an ninh, vệ sinh — đã nhắc bằng giấy 2 lần mà không sửa.</li>
+          <li>Nợ tiền điện, nước quá 30 ngày.</li>
+        </ul>
+        <p class="muted" style="margin-top:8px">Tiền thuê của các tháng còn lại vẫn trả cho khách, sau khi trừ tiền phạt, tiền đền và tiền sửa nhà.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Khách trả nhà muộn</summary>
+      <div class="body"><ul>
+        <li>Mỗi ngày chậm, khách trả <b>gấp đôi</b> tiền thuê một ngày.</li>
+        <li>Đồ khách bỏ lại quá 15 ngày: nhà mình được dọn đi cất (khách chịu tiền). Thêm 30 ngày không đến lấy thì coi như khách bỏ.</li>
+      </ul></div>
+    </details>
+
+    <details>
+      <summary>Nhà mình bán nhà hoặc thế chấp</summary>
+      <div class="body"><ul>
+        <li>Được phép, nhưng phải báo khách trước <b>30 ngày</b>.</li>
+        <li>Khách vẫn được thuê tiếp với chủ mới đến hết hạn. Nếu không lo được việc này thì nhà mình phải đền như trường hợp lấy lại sớm.</li>
+      </ul></div>
+    </details>
+
+    <details>
+      <summary>Thiên tai, cháy (không do ai), giải tỏa, dịch bệnh</summary>
+      <div class="body"><ul>
+        <li>Báo cho nhau trong 7 ngày.</li>
+        <li>Mặt bằng không dùng được quá 60 ngày → mỗi bên được dừng hợp đồng, <span class="tag good">không ai bị phạt</span>; nhà mình trả lại cọc và tiền thuê những tháng chưa dùng.</li>
+        <li>Tiền đền bù đất, nhà thuộc nhà mình; đền bù đồ đạc của khách thuộc khách.</li>
+        <li>Bị buộc đóng cửa dưới 60 ngày → hai bên bàn hỗ trợ; không thống nhất thì giữ nguyên giá và thời hạn.</li>
+      </ul></div>
+    </details>
+
+    <details>
+      <summary>Hai bên cãi nhau, không thống nhất</summary>
+      <div class="body"><ul>
+        <li>Ngồi lại nói chuyện, hòa giải trong 30 ngày.</li>
+        <li>Không xong thì đưa ra Tòa án nơi có mặt bằng.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <!-- 6. Trách nhiệm -->
+  <section id="trach-nhiem">
+    <h2><span class="ic">🤝</span>Ai lo việc gì</h2>
+    <h3>🏠 Nhà mình</h3>
+    <ul>
+      <li>Giao mặt bằng đúng hẹn, để khách dùng ổn định, không tăng giá ngoài thỏa thuận.</li>
+      <li><b>Sửa hư hỏng lớn</b> không do khách gây ra: nứt tường, dột mái, thấm, vỡ ống âm tường — bắt đầu sửa trong 7 ngày. Nhà mình không sửa thì khách tự sửa và nhà mình trả tiền (có hóa đơn).</li>
+      <li>Được vào kiểm tra <b>1 lần/tháng</b>, báo trước 24 giờ. Có sự cố gấp (cháy, rò nước, chập điện) thì vào ngay.</li>
+      <li>Đưa giấy tờ cần thiết để khách đăng ký kinh doanh.</li>
+    </ul>
+    <h3>🧑‍💼 Khách thuê</h3>
+    <ul>
+      <li>Trả tiền đủ, đúng hạn. Dùng đúng mục đích đã ghi.</li>
+      <li><b>Tự sửa hư hỏng nhỏ</b> (bóng đèn, ổ cắm, vòi nước, khóa) và mọi thứ do khách làm hỏng.</li>
+      <li>Lo phòng cháy: có bình chữa cháy, không chứa đồ dễ cháy nổ, không đấu điện bừa.</li>
+      <li>Giữ vệ sinh, không lấn vỉa hè, không làm ồn ảnh hưởng hàng xóm.</li>
+      <li>Tự giữ hàng hóa của mình — mất mát nhà mình không chịu (trừ khi do lỗi nhà mình).</li>
+      <li>Muốn cho người khác thuê lại, sang nhượng cửa hàng → phải được nhà mình đồng ý bằng giấy.</li>
+      <li>Muốn ở lại trong cửa hàng → phải được nhà mình đồng ý và đăng ký tạm trú.</li>
+      <li>Hết hợp đồng phải chuyển địa chỉ đăng ký kinh doanh đi trong 30 ngày.</li>
+    </ul>
+    <div class="box blue" style="margin-top:14px">
+      <h3>🔁 Muốn thuê tiếp sau 4 năm</h3>
+      <ul>
+        <li>Khách báo trước ít nhất <b>90 ngày</b>; được ưu tiên nếu làm đúng hợp đồng, giá bàn lại.</li>
+        <li>Còn 60 ngày mà chưa chốt → hết hạn là dừng; nhà mình được dẫn khách mới đến xem.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Lưu ý khi ký -->
+  <section id="luu-y">
+    <h2><span class="ic">✅</span>Lưu ý khi ký</h2>
+    <ul class="check">
+      <li>Tất cả những người đứng tên trên sổ nhà <b>cùng ký</b>.</li>
+      <li>Kiểm tra căn cước của khách, ghi đúng số điện thoại Zalo — tin nhắn Zalo được tính như giấy báo.</li>
+      <li>Nhận đủ <b>9 triệu cọc + 108 triệu</b> rồi mới giao chìa khóa.</li>
+      <li>Làm biên bản bàn giao, <b>chụp ảnh, quay video</b> từng góc tường, trần, sàn, đồng hồ điện nước.</li>
+      <li><b>Ký nháy</b> vào cuối mỗi trang, mỗi bên giữ 1 bản.</li>
+      <li>Hợp đồng thuê <b>không bắt buộc công chứng</b>; muốn chắc chắn hơn thì có thể đi công chứng.</li>
+    </ul>
+    <a class="dl" href="Hop-dong-thue-mat-bang.docx" download>📄 Tải bản hợp đồng đầy đủ (Word)</a>
+  </section>
+
+  <footer>Bản tóm tắt để dễ đọc. Khi có tranh chấp, nội dung trong hợp đồng đã ký là căn cứ chính.</footer>
+</div>
+</body>
+</html>
